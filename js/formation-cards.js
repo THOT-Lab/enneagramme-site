@@ -138,16 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("admin-add-formation").addEventListener("click", () => openEditor());
 
-  document.getElementById("admin-export-formations").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(formations, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "formations.json";
-    link.click();
-    URL.revokeObjectURL(url);
-  });
-
   editorForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(editorForm).entries());
