@@ -8,14 +8,11 @@
     <radialGradient id="heart" cx="38%" cy="30%" r="78%">
       <stop stop-color="#27c895"/><stop offset=".55" stop-color="#008262"/><stop offset="1" stop-color="#00503e"/>
     </radialGradient>
-    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#0a352b" flood-opacity=".28"/>
-    </filter>
     <clipPath id="cut">
       <path d="M76 22h104l54 54v104l-54 54H76l-54-54V76Z"/>
     </clipPath>
   </defs>
-  <path d="M76 22h104l54 54v104l-54 54H76l-54-54V76Z" fill="url(#base)" filter="url(#shadow)"/>
+  <path d="M76 22h104l54 54v104l-54 54H76l-54-54V76Z" fill="url(#base)"/>
   <g clip-path="url(#cut)">
     <path d="M22 76 76 22l52 54-74 28Z" fill="#60e4b6"/>
     <path d="m76 22 52 54 52-54Z" fill="#23bd8b"/>
