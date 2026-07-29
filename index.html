@@ -181,6 +181,33 @@
           </article>
         </div>
       </section>
+
+      <section id="contact" class="section section-soft contact-section">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>S'inscrire ou demander des informations</h2>
+            <p class="contact-intro">
+              Pour vous inscrire, obtenir plus d'informations ou poser une question, contactez Yves.
+            </p>
+          </div>
+          <div class="contact-details">
+            <a class="contact-detail" href="mailto:yves.kovacs@gmail.com">
+              <span>E-mail</span>
+              <strong>yves.kovacs@gmail.com</strong>
+            </a>
+            <div class="contact-detail">
+              <span>Téléphone</span>
+              <strong>+33 6 14 03 36 24</strong>
+              <div class="contact-actions">
+                <a href="sms:+33614033624">SMS</a>
+                <a href="https://wa.me/33614033624" target="_blank" rel="noopener">WhatsApp</a>
+                <a href="tel:+33614033624">Appeler</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -189,38 +216,6 @@
       </p>
       <button type="button" class="admin-link" id="admin-login">Admin</button>
     </footer>
-
-    <dialog id="inscription-dialog" class="modal">
-      <form method="dialog" class="modal-panel" id="registration-form">
-        <button type="button" class="modal-close" data-close aria-label="Fermer">&times;</button>
-        <p class="eyebrow" data-i18n="registration.eyebrow">Inscription</p>
-        <h2 data-i18n="registration.title">Demande d'inscription</h2>
-        <div id="selected-formation" class="selected-formation modal-summary"></div>
-        <div class="modal-fields">
-          <label>
-            <span data-i18n="registration.firstName">Prénom</span>
-            <input type="text" name="firstName" required autocomplete="given-name" />
-          </label>
-          <label>
-            <span data-i18n="registration.lastName">Nom</span>
-            <input type="text" name="lastName" required autocomplete="family-name" />
-          </label>
-          <label>
-            <span data-i18n="registration.phone">Téléphone</span>
-            <input type="tel" name="phone" required autocomplete="tel" />
-          </label>
-          <label>
-            <span data-i18n="registration.email">Email</span>
-            <input type="email" name="email" required autocomplete="email" />
-          </label>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="ghost-button" data-close>Annuler</button>
-          <button type="submit" class="primary-button" data-i18n="registration.submit">Valider</button>
-        </div>
-        <p id="registration-message" class="form-message" role="status"></p>
-      </form>
-    </dialog>
 
     <dialog id="formation-editor-dialog" class="modal">
       <form method="dialog" class="modal-panel" id="formation-editor-form">

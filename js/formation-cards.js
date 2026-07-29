@@ -32,16 +32,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("formations-grid");
   const adminLogin = document.getElementById("admin-login");
   const adminToolbar = document.getElementById("formations-admin-toolbar");
-  const registrationDialog = document.getElementById("inscription-dialog");
-  const registrationForm = document.getElementById("registration-form");
-  const registrationSummary = document.getElementById("selected-formation");
-  const registrationMessage = document.getElementById("registration-message");
   const editorDialog = document.getElementById("formation-editor-dialog");
   const editorForm = document.getElementById("formation-editor-form");
   const editorTitle = document.getElementById("formation-editor-title");
   let formations = loadFormations();
   let isAdmin = false;
-  let selectedFormation = null;
 
   function renderCards() {
     grid.innerHTML = formations.map((formation) => `
@@ -55,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div><dt>Horaire</dt><dd>${escapeFormationHtml(formation.time)}</dd></div>
           </dl>
         </div>
-        <button type="button" class="primary-button formation-register" data-register="${escapeFormationHtml(formation.id)}">S'inscrire</button>
+        <a class="primary-button formation-register" href="#contact">Plus d'infos</a>
         ${isAdmin ? `
           <div class="formation-admin-actions">
             <button type="button" class="ghost-button" data-edit="${escapeFormationHtml(formation.id)}">Modifier</button>
@@ -65,29 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
       </article>
     `).join("");
 
-    grid.querySelectorAll("[data-register]").forEach((button) => {
-      button.addEventListener("click", () => openRegistration(button.dataset.register));
-    });
     grid.querySelectorAll("[data-edit]").forEach((button) => {
       button.addEventListener("click", () => openEditor(button.dataset.edit));
     });
     grid.querySelectorAll("[data-remove]").forEach((button) => {
       button.addEventListener("click", () => removeFormation(button.dataset.remove));
     });
-  }
-
-  function openRegistration(id) {
-    selectedFormation = formations.find((formation) => formation.id === id);
-    if (!selectedFormation) return;
-    registrationSummary.innerHTML = `
-      <div class="summary-topic"><strong>${escapeFormationHtml(selectedFormation.title)}</strong></div>
-      <div><strong>Date</strong>${escapeFormationHtml(selectedFormation.date)}</div>
-      <div><strong>Horaire</strong>${escapeFormationHtml(selectedFormation.time)}</div>
-      <div><strong>Lieu</strong>${escapeFormationHtml(selectedFormation.place)}</div>
-    `;
-    registrationForm.reset();
-    registrationMessage.textContent = "";
-    registrationDialog.showModal();
   }
 
   function openEditor(id = "") {
@@ -155,20 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
     saveFormations();
     editorDialog.close();
     renderCards();
-  });
-
-  registrationForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const registration = {
-      ...Object.fromEntries(new FormData(registrationForm).entries()),
-      formation: selectedFormation,
-      createdAt: new Date().toISOString()
-    };
-    const registrations = JSON.parse(localStorage.getItem("enneagramme-inscriptions") || "[]");
-    registrations.push(registration);
-    localStorage.setItem("enneagramme-inscriptions", JSON.stringify(registrations));
-    registrationMessage.textContent = "Merci, votre demande d'inscription a bien été enregistrée. Nous vous recontacterons prochainement.";
-    registrationForm.reset();
   });
 
   document.querySelectorAll("dialog.modal").forEach((dialog) => {
