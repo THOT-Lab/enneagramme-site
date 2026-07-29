@@ -1,33 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
-  <title id="title">Émeraude de l'Ennéagramme</title>
-  <desc id="desc">Une émeraude octogonale facettée contenant le symbole à neuf points de l'Ennéagramme.</desc>
+  <title id="title">Émeraude Ennéagramme</title>
+  <desc id="desc">Une émeraude octogonale dont les nuances révèlent une taille intérieure inspirée de l'Ennéagramme.</desc>
   <defs>
-    <linearGradient id="gem" x1="44" y1="30" x2="216" y2="226" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#42d6a5"/>
-      <stop offset="0.34" stop-color="#07966f"/>
-      <stop offset="0.7" stop-color="#006047"/>
-      <stop offset="1" stop-color="#013c30"/>
+    <linearGradient id="base" x1="38" y1="28" x2="222" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55e0b1"/><stop offset=".28" stop-color="#12aa7c"/><stop offset=".64" stop-color="#007155"/><stop offset="1" stop-color="#013e32"/>
     </linearGradient>
-    <linearGradient id="facetLight" x1="65" y1="48" x2="155" y2="174" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#d9fff1" stop-opacity=".72"/>
-      <stop offset="1" stop-color="#79e0bb" stop-opacity=".04"/>
-    </linearGradient>
+    <radialGradient id="heart" cx="38%" cy="30%" r="78%">
+      <stop stop-color="#27c895"/><stop offset=".55" stop-color="#008262"/><stop offset="1" stop-color="#00503e"/>
+    </radialGradient>
     <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#092e25" flood-opacity=".28"/>
+      <feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#0a352b" flood-opacity=".28"/>
     </filter>
+    <clipPath id="cut">
+      <path d="M76 22h104l54 54v104l-54 54H76l-54-54V76Z"/>
+    </clipPath>
   </defs>
-  <path d="M76 24h104l52 52v104l-52 52H76l-52-52V76Z" fill="url(#gem)" filter="url(#shadow)"/>
-  <path d="M76 24 54 76v104l22 52M180 24l22 52v104l-22 52M24 76h30l74 30 74-30h30M24 180h30l74-30 74 30h30" fill="none" stroke="#8ce9c8" stroke-opacity=".26" stroke-width="3"/>
-  <path d="M76 24 54 76l74 30 52-82M180 232l22-52-74-30-52 82" fill="url(#facetLight)" opacity=".5"/>
-  <circle cx="128" cy="128" r="72" fill="#003f31" fill-opacity=".24" stroke="#f4e3ad" stroke-opacity=".9" stroke-width="3"/>
-  <g fill="none" stroke="#fff4cf" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m128 56 62 108H66Z" stroke-width="4"/>
-    <path d="m174.3 72.8-70.9 124.3L66 164h124l-70.9 33.1L81.7 72.8Z" stroke-width="3.5"/>
+  <path d="M76 22h104l54 54v104l-54 54H76l-54-54V76Z" fill="url(#base)" filter="url(#shadow)"/>
+  <g clip-path="url(#cut)">
+    <path d="M22 76 76 22l52 54-74 28Z" fill="#60e4b6"/>
+    <path d="m76 22 52 54 52-54Z" fill="#23bd8b"/>
+    <path d="m180 22-52 54 74 28 32-28Z" fill="#078f6b"/>
+    <path d="m234 76-32 28-24 70 56 6Z" fill="#00664e"/>
+    <path d="m234 180-56-6 2 60Z" fill="#004638"/>
+    <path d="m180 234-2-60-50 6Z" fill="#005844"/>
+    <path d="m180 234-52-54-52 54Z" fill="#006b50"/>
+    <path d="m76 234 2-60 50 6Z" fill="#008060"/>
+    <path d="m76 234 2-60-56 6Z" fill="#07976f"/>
+    <path d="m22 180 56-6-24-70-32-28Z" fill="#25bd8d"/>
+    <path d="m22 76 32 28 74-28-52-54Z" fill="#48d7a7" opacity=".72"/>
+    <path d="m54 104 74-28 74 28-24 70-50 6-50-6Z" fill="url(#heart)"/>
+    <path d="m54 104 74-28-24 58Z" fill="#2bc394" opacity=".5"/>
+    <path d="m128 76 74 28-50 30Z" fill="#00795b" opacity=".52"/>
+    <path d="m54 104 50 30-26 40Z" fill="#14a77c" opacity=".56"/>
+    <path d="m202 104-50 30 26 40Z" fill="#005f49" opacity=".62"/>
+    <path d="m104 134 48 0 26 40-50 6-50-6Z" fill="#007356" opacity=".48"/>
+    <path d="M47 65 79 34h62l-29 13H83L62 68Z" fill="#d9fff1" opacity=".62"/>
+    <ellipse cx="82" cy="66" rx="44" ry="22" fill="#c4ffe9" opacity=".13" transform="rotate(-27 82 66)"/>
   </g>
-  <g fill="#f7e7b7" stroke="#005c45" stroke-width="2">
-    <circle cx="128" cy="56" r="5"/><circle cx="174.3" cy="72.8" r="5"/><circle cx="199" cy="115.5" r="5"/>
-    <circle cx="190" cy="164" r="5"/><circle cx="152.7" cy="197.2" r="5"/><circle cx="103.3" cy="197.2" r="5"/>
-    <circle cx="66" cy="164" r="5"/><circle cx="57" cy="115.5" r="5"/><circle cx="81.7" cy="72.8" r="5"/>
-  </g>
-  <path d="M62 62 82 42h65" fill="none" stroke="#effff9" stroke-opacity=".62" stroke-width="5" stroke-linecap="round"/>
 </svg>
