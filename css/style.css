@@ -822,8 +822,97 @@ body.is-admin [contenteditable="true"]:focus {
 }
 
 .formation-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   align-self: stretch;
   width: 100%;
+}
+
+.contact-section {
+  padding-block: 72px;
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid rgba(198, 169, 104, 0.42);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(66, 214, 165, 0.16), transparent 34%),
+    var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.contact-panel h2 {
+  max-width: 680px;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+}
+
+.contact-intro {
+  max-width: 680px;
+  margin-top: 18px;
+  color: rgba(24, 36, 44, 0.76);
+  font-size: 1.08rem;
+}
+
+.contact-details {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-detail {
+  display: block;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+a.contact-detail:hover,
+a.contact-detail:focus-visible {
+  border-color: var(--gold);
+}
+
+.contact-detail > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--brown);
+  font-size: 0.76rem;
+  font-weight: 780;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.contact-detail strong {
+  color: var(--night);
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.contact-actions a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--paper);
+  background: var(--emerald-dark);
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.contact-actions a:hover,
+.contact-actions a:focus-visible {
+  background: var(--night);
 }
 
 .formations-admin-toolbar {
@@ -1043,7 +1132,8 @@ body.is-admin [contenteditable="true"]:focus {
   }
 
   .hero,
-  .types-layout {
+  .types-layout,
+  .contact-panel {
     grid-template-columns: 1fr;
   }
 
