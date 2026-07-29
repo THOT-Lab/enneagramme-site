@@ -11,7 +11,7 @@
 
 const DEFAULT_TRANSLATIONS = {
   fr: {
-    site: { title: "Ennéagramme", subtitle: "Un chemin vers l'éveil" },
+    site: { title: "Ennéagramme", subtitle: "Un chemin d'éveil" },
     nav: {
       home: "Accueil",
       formations: "Formations",
@@ -21,15 +21,14 @@ const DEFAULT_TRANSLATIONS = {
     hero: {
       eyebrow: "Formation et connaissance de soi",
       title: "Ennéagramme",
-      subtitle: "Un chemin vers l'éveil",
+      subtitle: "Un chemin d'éveil",
       text: "L'Ennéagramme est une carte de compréhension de soi et des autres. Il décrit neuf grandes dynamiques intérieures, chacune reliée à une manière de percevoir le monde, de se protéger, d'aimer, de décider et d'évoluer. Utilisé avec justesse, il devient un outil d'éveil, de lucidité et de transformation personnelle.",
       cta: "Formations"
     },
     formations: {
       eyebrow: "Parcours et ateliers",
       title: "Formations",
-      intro: "Des journées et des stages pour découvrir, approfondir et intégrer l'Ennéagramme dans la vie personnelle, relationnelle et professionnelle. Chaque rendez-vous mêle apports clairs, expériences vécues et temps d'intégration, dans un cadre bienveillant et respectueux du rythme de chacun.",
-      discover: "Découvrir nos formations",
+      intro: "Yves organise des conférences et des stages pour découvrir, approfondir et intégrer l'Ennéagramme dans sa vie personnelle, relationnelle et professionnelle. Les stages sont l'occasion d'intégrer des informations synthétiques, de faire de nombreux exercices en binôme ou trinôme, de se connecter à son essence à l'aide de méditations guidées, d'ouvrir des moments de partage et de lecture de contes soufis, dans un cadre bienveillant et respectueux de chacun.",
       date: "Date",
       time: "Horaire",
       place: "Lieu",
@@ -53,7 +52,7 @@ const DEFAULT_TRANSLATIONS = {
     types: {
       eyebrow: "Neuf chemins de conscience",
       title: "Aborder les Ennéatypes",
-      intro: "Les ennéatypes désignent neuf structures fondamentales de personnalité. Ils ne doivent pas être compris comme des étiquettes fixes, mais comme des dynamiques intérieures : des manières de chercher la sécurité, la reconnaissance, l'amour ou le contrôle. Dans notre approche, chaque ennéatype est abordé à partir de sa blessure profonde, c'est-à-dire le point sensible autour duquel se sont construits ses réflexes, ses défenses et son chemin possible d'éveil.",
+      intro: "Les ennéatypes désignent neuf structures fondamentales de conditionnement, d'égo ou de personnalité. Ils ne doivent pas être compris comme des étiquettes fixes, mais comme des dynamiques intérieures : des manières de chercher la sécurité, la reconnaissance, l'amour ou le contrôle. Dans notre approche, chaque ennéatype est abordé à partir de sa blessure profonde, c'est-à-dire le point sensible autour duquel se sont construits ses défenses et ses modes d'interaction avec soi, les autres et le monde. Connaître son ennéatype de personnalité, c'est aussi connaître sa prédisposition spirituelle et son chemin d'éveil.",
       wound: "Blessure profonde",
       mechanism: "Mécanisme principal",
       path: "Chemin d'évolution",
@@ -75,7 +74,7 @@ const DEFAULT_TRANSLATIONS = {
       intro: "Une approche pédagogique claire, enracinée dans l'expérience humaine et attentive au rythme de chacun.",
       yves: {
         name: "Yves Kovacs",
-        bio: "Yves Kovacs accompagne depuis plusieurs années des personnes et des groupes dans la découverte de l'Ennéagramme comme outil de connaissance de soi, de transformation intérieure et de clarification relationnelle. Son approche articule précision pédagogique, profondeur humaine et attention aux blessures fondamentales propres à chaque ennéatype."
+        bio: "À 20 ans, Yves rencontre le zen et la calligraphie lors d'un séjour de deux ans au Japon. Sa quête spirituelle le porte à pratiquer la méditation, la cérémonie du thé, la calligraphie et l'aïkido. Certifié maître praticien en Programmation neurolinguistique (PNL) et coach en 1998, Yves a continué à chercher et expérimenter de nombreux enseignements. Il s'est depuis 2015 formé aux usages des neurosciences et de la physique quantique dans le domaine spirituel, en suivant plusieurs ateliers, en particulier avec Joe Dispenza et Dawson Church. Il suit aussi des formations sur l'approche diamant. Depuis 2014, Yves se forme également au chamanisme. Yves travaille aussi depuis longtemps avec le chant et la musique. Il a été consultant dans le domaine de l'eau et a créé et dirigé pendant plus de 30 ans une entreprise de conseil où il a mis en place un fonctionnement en gouvernance partagée. Yves a transmis son entreprise en 2024 à 16 de ses salariés. Son enseignement est le fruit de toutes ses expériences. Initié à l'Ennéagramme pour la première fois en 1998 par Gilda Grillo, il s'est formé avec Helen Palmer, Claudio Naranjo et Philippe de Vos pour pouvoir l'enseigner. Il anime régulièrement depuis 2014 des stages autour de l'Ennéagramme, dans une approche spirituelle focalisée sur la connexion à son moi essentiel."
       }
     },
     testimonials: {
@@ -87,7 +86,7 @@ const DEFAULT_TRANSLATIONS = {
         "J'ai découvert une nouvelle manière de comprendre mes mécanismes intérieurs."
       ]
     },
-    footer: { text: "Ennéagramme - Un chemin vers l'éveil" },
+    footer: { text: "Ennéagramme - Un chemin d'éveil" },
     admin: {
       button: "Mode édition",
       enabled: "Mode édition actif",
@@ -258,7 +257,6 @@ document.addEventListener("DOMContentLoaded", init);
 async function init() {
   state.translations = await loadJson("data/translations.json", DEFAULT_TRANSLATIONS);
 
-  bindNavigation();
   bindLanguageSwitcher();
   prepareTrainerImages();
   renderAll();
@@ -301,21 +299,6 @@ function applyTranslations() {
 
   document.querySelectorAll(".language-switcher button").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === state.lang);
-  });
-}
-
-function bindNavigation() {
-  const menuButton = document.querySelector(".mobile-menu-button");
-  const nav = document.querySelector("#main-nav");
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
   });
 }
 

@@ -1,4 +1,4 @@
-# Ennéagramme - Le chemin vers l'éveil
+# Ennéagramme - Un chemin d'éveil
 
 Site vitrine multilingue en HTML, CSS et JavaScript vanilla, prêt pour GitHub Pages.
 
