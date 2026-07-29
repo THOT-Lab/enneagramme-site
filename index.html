@@ -89,46 +89,16 @@
           </p>
         </div>
 
-        <div id="formations-grid" class="formations-grid">
-          <article class="formation-card">
-            <div class="formation-card-body">
-              <span class="formation-place">Paris</span>
-              <h3 class="formation-title">Découvrir les 9 ennéatypes</h3>
-              <p class="formation-desc">Une première journée d'initiation pour comprendre la carte de l'Ennéagramme, repérer les neuf grandes dynamiques intérieures et commencer à identifier son propre fonctionnement.</p>
-              <dl class="formation-meta">
-                <div><dt>Date</dt><dd>15 juin 2026</dd></div>
-                <div><dt>Horaire</dt><dd>09h30 - 17h30</dd></div>
-              </dl>
-            </div>
-            <button type="button" class="primary-button formation-register" data-register="formation-1">S'inscrire</button>
-          </article>
-
-          <article class="formation-card">
-            <div class="formation-card-body">
-              <span class="formation-place">Lyon</span>
-              <h3 class="formation-title">Blessures profondes et mécanismes de défense</h3>
-              <p class="formation-desc">Une journée d'approfondissement pour explorer la blessure fondamentale de chaque ennéatype et comprendre les réflexes de protection qui en découlent.</p>
-              <dl class="formation-meta">
-                <div><dt>Date</dt><dd>28 juin 2026</dd></div>
-                <div><dt>Horaire</dt><dd>09h30 - 17h30</dd></div>
-              </dl>
-            </div>
-            <button type="button" class="primary-button formation-register" data-register="formation-2">S'inscrire</button>
-          </article>
-
-          <article class="formation-card">
-            <div class="formation-card-body">
-              <span class="formation-place">En ligne</span>
-              <h3 class="formation-title">Ennéagramme et relations humaines</h3>
-              <p class="formation-desc">Comment les ennéatypes s'attirent, se heurtent et se complètent. Une journée pour éclairer ses relations personnelles et professionnelles avec justesse.</p>
-              <dl class="formation-meta">
-                <div><dt>Date</dt><dd>12 juillet 2026</dd></div>
-                <div><dt>Horaire</dt><dd>09h30 - 17h30</dd></div>
-              </dl>
-            </div>
-            <button type="button" class="primary-button formation-register" data-register="formation-3">S'inscrire</button>
-          </article>
+        <div id="formations-admin-toolbar" class="formations-admin-toolbar" hidden>
+          <strong>Mode administrateur</strong>
+          <div>
+            <button type="button" class="primary-button" id="admin-add-formation">Ajouter une formation</button>
+            <button type="button" class="ghost-button" id="admin-export-formations">Exporter JSON</button>
+            <button type="button" class="ghost-button" id="admin-exit">Quitter</button>
+          </div>
         </div>
+
+        <div id="formations-grid" class="formations-grid"></div>
       </section>
 
       <section id="enneatypes" class="section">
@@ -218,6 +188,7 @@
       <p>
         <span data-i18n="footer.text">Ennéagramme - Un chemin d'éveil</span>
       </p>
+      <button type="button" class="admin-link" id="admin-login">Admin</button>
     </footer>
 
     <dialog id="inscription-dialog" class="modal">
@@ -249,6 +220,41 @@
           <button type="submit" class="primary-button" data-i18n="registration.submit">Valider</button>
         </div>
         <p id="registration-message" class="form-message" role="status"></p>
+      </form>
+    </dialog>
+
+    <dialog id="formation-editor-dialog" class="modal">
+      <form method="dialog" class="modal-panel" id="formation-editor-form">
+        <button type="button" class="modal-close" data-close aria-label="Fermer">&times;</button>
+        <p class="eyebrow">Administration</p>
+        <h2 id="formation-editor-title">Ajouter une formation</h2>
+        <input type="hidden" name="id" />
+        <div class="modal-fields">
+          <label class="field-full">
+            <span>Titre</span>
+            <input type="text" name="title" required />
+          </label>
+          <label>
+            <span>Lieu</span>
+            <input type="text" name="place" required />
+          </label>
+          <label>
+            <span>Date</span>
+            <input type="text" name="date" required placeholder="15 juin 2026" />
+          </label>
+          <label>
+            <span>Horaire</span>
+            <input type="text" name="time" required placeholder="09h30 - 17h30" />
+          </label>
+          <label class="field-full">
+            <span>Description</span>
+            <textarea name="description" rows="5" required></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-button" data-close>Annuler</button>
+          <button type="submit" class="primary-button">Enregistrer</button>
+        </div>
       </form>
     </dialog>
 
