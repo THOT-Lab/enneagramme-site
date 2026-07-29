@@ -100,27 +100,9 @@ input {
   font-size: 0.78rem;
 }
 
-.main-nav {
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 3vw, 36px);
-  color: rgba(24, 36, 44, 0.78);
-  font-size: 0.95rem;
-}
-
-.main-nav a {
-  padding: 8px 0;
-  border-bottom: 1px solid transparent;
-}
-
-.main-nav a:hover,
-.main-nav a:focus-visible {
-  color: var(--night);
-  border-color: var(--gold);
-}
-
 .language-switcher {
   display: inline-flex;
+  grid-column: 3;
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--line);
@@ -182,23 +164,6 @@ input {
 .language-switcher button.active {
   color: var(--paper);
   background: var(--emerald-dark);
-}
-
-.mobile-menu-button {
-  display: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.mobile-menu-button span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  margin: 4px auto;
-  background: var(--night);
 }
 
 .section {
@@ -1018,32 +983,8 @@ body.is-admin [contenteditable="true"]:focus {
     display: none;
   }
 
-  .mobile-menu-button {
-    display: block;
-    order: 2;
-  }
-
   .brand {
     min-width: 0;
-  }
-
-  .main-nav {
-    position: absolute;
-    top: 78px;
-    left: 18px;
-    right: 18px;
-    display: none;
-    flex-direction: column;
-    gap: 2px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--paper);
-    box-shadow: var(--shadow);
-  }
-
-  .main-nav.is-open {
-    display: flex;
   }
 
   .language-switcher {
